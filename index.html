@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 🤍</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffb6c1;
+  font-family:'Comic Sans MS', cursive;
+  overflow:hidden;
+}
+.page{
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  position:relative;
+  padding:20px;
+}
+.active{display:flex;}
+.cloud{
+  background:white;
+  padding:20px 35px;
+  border-radius:40px;
+  box-shadow:0 0 20px white;
+  margin:10px;
+  max-width:800px;
+}
+.big{font-size:32px;}
+.btn{cursor:pointer;}
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  width:260px;
+  font-size:16px;
+}
+.heart{
+  position:absolute;
+  color:white;
+  animation:float 8s linear infinite;
+}
+@keyframes float{
+  from{bottom:-20px;opacity:1;}
+  to{bottom:110%;opacity:0;}
+}
+.sparkle{
+  position:absolute;
+  width:6px;height:6px;
+  background:white;border-radius:50%;
+  animation:boom 1s ease-out forwards;
+}
+@keyframes boom{
+  from{transform:scale(0);}
+  to{transform:scale(3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page active" id="p1">
+  <div class="cloud big">Will you be my Valentine ☁️🤍</div>
+  <div>
+    <div class="cloud btn" onclick="go(2)">YES</div>
+    <div class="cloud btn" onclick="goNo()">NO</div>
+  </div>
+</div>
+
+<div class="page" id="pNo">
+  <img src="https://i.imgur.com/Z6X9Z5y.png" width="160">
+  <div class="cloud">Click YES 😤🤍</div>
+  <div class="cloud btn" onclick="go(2)">YES</div>
+</div>
+
+<div class="page" id="p2">
+  <div class="cloud big">Welcome Dudu 🤍</div>
+  <div class="cloud btn" onclick="go(3)">Start 💕</div>
+</div>
+
+<div class="page" id="p3">
+  <div class="cloud">Who proposed first?</div>
+  <input id="q1">
+  <div class="cloud btn" onclick="checkText('q1','aravindhan',4)">Next</div>
+</div>
+
+<div class="page" id="p4">
+  <div class="cloud">Proposal date?</div>
+  <input id="q2" placeholder="16.11.24">
+  <div class="cloud btn" onclick="checkDate()">Next</div>
+</div>
+
+<div class="page" id="p5">
+  <div class="cloud">Your wife's favourite food?</div>
+  <input id="q3">
+  <div class="cloud btn" onclick="checkText('q3','chicken noodles',6)">Next</div>
+</div>
+
+<div class="page" id="p6">
+  <div class="cloud">First meet apo enna colour dress?</div>
+  <input id="q4">
+  <div class="cloud btn" onclick="checkText('q4','violet',7)">Next</div>
+</div>
+
+<div class="page" id="p7">
+  <div class="cloud">Favourite person?</div>
+  <input id="q5">
+  <div class="cloud btn" onclick="checkText('q5','husband',8)">Next</div>
+</div>
+
+<div class="page" id="p8">
+  <div class="cloud">Keruthika ku unkitta pudichathu enna?</div>
+  <input placeholder="He should type ❤️">
+  <div class="cloud btn" onclick="go(9)">Next</div>
+</div>
+
+<div class="page" id="p9">
+  <div class="cloud big">Thanks for being my Valentine 🤍</div>
+  <div class="cloud btn" onclick="blast()">OPEN 🎉</div>
+</div>
+
+<div class="page" id="p10">
+  <div class="cloud big">LOVE YOU ❤️</div>
+  <div class="cloud btn" onclick="go(11)">Next 💌</div>
+</div>
+
+<!-- 💌 MESSAGE PAGE -->
+<div class="page" id="p11">
+  <div class="cloud">
+    <p style="font-size:18px; line-height:1.7;">
+      Hii thangoo ❤️<br><br>
+      Na unkitta naraiya pesanum nu thonudhu and na oru rendu vishayam
+      unkitta sollanum… onnu thanks and inonnu sorry.<br><br>
+
+      First sorry sollren 😓… ennala ne naraiya kasta paturuka,
+      na naraiya unna kasta paduthiruken.
+      Aana ne en mela iruka love nala adhellam sagichu kitta.
+      Ippadi oru paiyan dhaan ellarum expect pannuvaanga,
+      aana ennaku andha maari oru paiyan kedachum
+      na unna purinjikama nariya hurt panniten… sorry 🥺<br><br>
+
+      Unoda love language vera, enoda love language vera.
+      En side la irundhu paakura vishayam,
+      un side la vera maari theriyalam.
+      Na chinna vayasula irundhey naraiya love kaga expect panninen.
+      Adhu ennaku kedachadhu ipo…
+      aana ellam tharen nu varapo,
+      konjam miss aagum bodhu kovam vandhuduchu… sorry 😔<br><br>
+
+      Ippo THANKS ❤️😘<br>
+      Na evlo torture pannalum,
+      salichitu pogama,
+      ennoda ellathayum thaangina
+      oru azhagana manasu unakku iruku.
+      Romba romba thanks thangoo 🤍
+    </p>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+function goNo(){ go('No'); }
+
+function checkText(id,ans,next){
+  let v=document.getElementById(id).value.trim().toLowerCase();
+  if(v===ans){ go(next); }
+  else alert("Wrong answer 😢");
+}
+function checkDate(){
+  let v=document.getElementById('q2').value.trim();
+  if(v==="16.11.24" || v==="16.11.2024"){ go(5); }
+  else alert("Wrong answer 😢");
+}
+
+setInterval(()=>{
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='🤍';
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(14+Math.random()*20)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},300);
+
+function blast(){
+  for(let i=0;i<40;i++){
+    let s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left='50%';
+    s.style.top='50%';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+  setTimeout(()=>go(10),600);
+}
+</script>
+
+</body>
+</html>
